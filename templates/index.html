@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feliz Día del Padre</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylex.css') }}">
+</head>
+
+<body>
+
+    <nav>
+        <a href="#hero">Inicio</a>
+        <a href="#favoritos">Los Álbumes</a>
+        <a href="#epicos">Momentos Épicos</a>
+        <a href="#timeline">Nuestra Historia</a>
+    </nav>
+
+    <section id="hero">
+        <h1>Feliz Día del Padre</h1>
+        <p>Un pequeño espacio dedicado a guardar nuestros mejores recuerdos. Gracias por ser el pilar de esta familia,
+            por tu paciencia y por enseñarnos tanto cada día.</p>
+        <a href="#favoritos"><button>Abrir la colección de fotos</button></a>
+    </section>
+
+    <section id="favoritos">
+        <h2>Álbumes Familiares</h2>
+        <p>Selecciona una categoría para explorar las fotografías guardadas.</p>
+
+        <div class="galeria-grid">
+            {% for categoria in categorias %}
+            <a href="/album/{{ categoria }}" class="enlace-tarjeta">
+                <div class="tarjeta">
+                    <h3>{{ categoria }}</h3>
+                    <p>Ver fotografías</p>
+                </div>
+            </a>
+            {% endfor %}
+        </div>
+    </section>
+
+    <footer>
+        <p>Feliz dia de Padre. ❤️</p>
+    </footer>
+
+    <script>
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'p' || event.key === 'P') {
+                alert('¡Un pequeño secreto! Te queremos mucho papá.');
+            }
+        });
+    </script>
+
+</body>
+
+</html>

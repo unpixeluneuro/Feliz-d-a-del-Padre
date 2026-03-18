@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Álbum: {{ categoria }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='stylex.css') }}">
+</head>
+<body>
+    
+    <nav>
+        <a href="/">⬅ Volver al inicio</a>
+    </nav>
+
+    <section style="padding: 40px 20px;">
+        <h1 style="font-size: 2.5rem; margin-bottom: 20px;">Fotografías: {{ categoria }}</h1>
+        
+        <div style="text-align: center;">
+            <div class="controles-zoom">
+                <span style="font-size: 1.1rem; font-weight: bold; margin-right: 15px; color: #2C3E50;">Ajustar tamaño:</span>
+                <button onclick="zoomIn()">Acercar +</button>
+                <button onclick="zoomOut()">Alejar -</button>
+                <button onclick="resetZoom()">Restaurar</button>
+            </div>
+        </div>
+        
+        <div class="galeria-fotos" id="grid">
+            {% for imagen in imagenes %}
+                <img src="{{ url_for('static', filename=categoria + '/' + imagen) }}" alt="Recuerdo de {{ categoria }}" loading="lazy">
+            {% endfor %}
+        </div>
+        
+        {% if not imagenes %}
+            <p style="text-align: center; font-size: 1.2rem; margin-top: 50px; color: #555;">No hay fotos guardadas en este álbum todavía.</p>
+        {% endif %}
+    </section>
+
+    <script>
+        // Controles de Zoom
+        let currentZoom = 1; 
+        function updateZoom() { 
+            grid.style.zoom = currentZoom; 
+        } 
+        function zoomIn() { 
+            if(currentZoom < 2.5) { 
+                currentZoom += 0.2; 
+                updateZoom(); 
+            } 
+        } 
+        function zoomOut() { 
+            if(currentZoom > 0.3) { 
+                currentZoom -= 0.2; 
+                updateZoom(); 
+            } 
+        } 
+        function resetZoom() { 
+            currentZoom = 1; 
+            updateZoom(); 
+        }
+    </script>
+
+</body>
+</html>
